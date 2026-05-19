@@ -1,0 +1,74 @@
+# scope.yaml — copy this to scope.yaml and fill in per engagement
+# This file is the ONLY thing you change between engagements.
+
+target:
+  # Primary domain (wildcard = all subdomains in scope)
+  domain: "example.com"
+  wildcard: "*.example.com"
+  program: "HackerOne / Bugcrowd / Intigriti / Private"
+  program_url: "https://hackerone.com/example"
+
+in_scope:
+  - "*.example.com"
+  - "api.example.com"
+  - "app.example.com"
+
+out_of_scope:
+  # Exact paths or subdomains — never touch these
+  - "example.com/whistleblowing"
+  - "example.com/admin/delete"
+  - "staging.example.com"   # if explicitly OOS
+
+# Headers to include on EVERY request
+required_headers:
+  X-HackerOne-Research: "your-h1-username"
+  User-Agent: "Mozilla/5.0 (Security Research)"
+  # Add any program-specific headers here
+
+# Rate limiting — per host, per second
+rate_limits:
+  default_rps: 5          # requests per second, default
+  auth_endpoints_rps: 1   # slower on auth — avoid lockouts
+  fuzz_rps: 10            # ffuf/nuclei can go higher
+  burst_max: 20           # never exceed this even momentarily
+
+# Credentials for authenticated testing (if provided by program)
+credentials:
+  # Leave empty if testing unauthenticated surface only
+  test_account_1:
+    username: ""
+    password: ""
+    role: "standard_user"
+  test_account_2:
+    username: ""
+    password: ""
+    role: "standard_user_2"   # second account for IDOR testing
+
+# Proxy (Burp Suite or mitmproxy for traffic capture)
+proxy:
+  enabled: false
+  http: "http://127.0.0.1:8080"
+  https: "http://127.0.0.1:8080"
+  verify_ssl: false
+
+# Output directories
+output:
+  recon: "recon/{target}"
+  evidence: "evidence/{target}"
+  reports: "reports/{target}"
+
+# Known tech stack (fill in as discovered)
+tech_stack:
+  cdn: ""           # cloudflare, fastly, akamai, ddos-guard
+  waf: ""           # cloudflare, imperva, modsec
+  proxy: ""         # envoy, nginx, apache, haproxy
+  framework: ""     # nextjs, react, django, rails, spring, laravel
+  language: ""      # node, python, ruby, java, go, php
+  cloud: ""         # aws, gcp, azure
+  auth: ""          # oauth2, saml, session, jwt
+
+# Wordlists to use
+wordlists:
+  subdomains: "wordlists/subdomains.txt"
+  directories: "wordlists/directories.txt"
+  payloads: "wordlists/payloads.txt"

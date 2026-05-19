@@ -1,0 +1,33 @@
+# Rate limiting config — loaded by all scripts
+# Override per-host in scope.yaml
+
+global:
+  default_rps: 5
+  max_concurrent: 10
+  timeout_seconds: 15
+  retry_on_429: true
+  retry_delay_seconds: 30
+  retry_max: 3
+
+per_phase:
+  recon:
+    rps: 10
+    concurrent: 20
+  js_extract:
+    rps: 15       # reading static files, can go faster
+    concurrent: 30
+  fuzz:
+    rps: 10
+    concurrent: 10
+  hunt:
+    rps: 3        # slower — test endpoints, not static
+    concurrent: 5
+  auth_endpoints:
+    rps: 1        # never fast on login/OTP/password-reset
+    concurrent: 1
+
+# If a host responds with 429, back off
+backoff:
+  initial_delay: 5
+  multiplier: 2
+  max_delay: 120

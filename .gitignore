@@ -1,0 +1,34 @@
+# Sensitive output — never commit
+recon/
+evidence/
+config/scope.yaml
+*.json
+!reports/template/*.md
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Go build artifacts
+scripts/js_extract
+*.test
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Burp / proxy
+*.burp
+
+# Reports — commit only template, not actual findings
+reports/*/
+!reports/template/
+
+# Credential files
+*.env
+.env*
+cookies.txt
+*.cookie

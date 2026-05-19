@@ -1,0 +1,29 @@
+# Default headers — merged with required_headers from scope.yaml
+# scope.yaml values take precedence
+
+default:
+  Accept: "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+  Accept-Language: "en-US,en;q=0.5"
+  Accept-Encoding: "gzip, deflate, br"
+  Connection: "keep-alive"
+  Upgrade-Insecure-Requests: "1"
+
+json_api:
+  Content-Type: "application/json"
+  Accept: "application/json"
+
+multipart:
+  # Content-Type set dynamically by requests lib
+
+# Headers to test for injection (Phase 4 — Host header injection)
+injection_targets:
+  - "X-Forwarded-Host"
+  - "X-Host"
+  - "X-Forwarded-Server"
+  - "X-HTTP-Host-Override"
+  - "Forwarded"
+  - "X-Original-URL"
+  - "X-Rewrite-URL"
+  - "X-Forwarded-For"
+  - "True-Client-IP"
+  - "CF-Connecting-IP"
